@@ -1,4 +1,3 @@
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import {
   AppBar,
   Badge,
@@ -64,13 +63,10 @@ function Header({ cartCount = 0 }) {
           to="/cart"
           color="inherit"
           variant={getButtonVariant}
-          startIcon={
-            <Badge badgeContent={cartCount} color="secondary">
-              <ShoppingCartIcon />
-            </Badge>
-          }
         >
-          Корзина
+          <Badge badgeContent={cartCount} color="secondary" sx={{ pr: 1.5 }}>
+            Корзина
+          </Badge>
         </Button>
       </Toolbar>
     </AppBar>

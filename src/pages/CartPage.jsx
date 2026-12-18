@@ -1,12 +1,8 @@
-import AddIcon from '@mui/icons-material/Add';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import RemoveIcon from '@mui/icons-material/Remove';
 import {
   Alert,
   Box,
   Button,
   Divider,
-  IconButton,
   Paper,
   Stack,
   TextField,
@@ -116,34 +112,41 @@ function CartPage({
               </Box>
 
               <Stack direction="row" alignItems="center" spacing={1}>
-                <IconButton
+                <Button
+                  size="small"
+                  variant="outlined"
                   aria-label="Уменьшить количество"
                   onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
+                  sx={{ minWidth: 36 }}
                 >
-                  <RemoveIcon />
-                </IconButton>
+                  −
+                </Button>
                 <Typography sx={{ minWidth: 24, textAlign: 'center' }}>
                   {item.quantity}
                 </Typography>
-                <IconButton
+                <Button
+                  size="small"
+                  variant="outlined"
                   aria-label="Увеличить количество"
                   onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
+                  sx={{ minWidth: 36 }}
                 >
-                  <AddIcon />
-                </IconButton>
+                  +
+                </Button>
               </Stack>
 
               <Typography variant="subtitle1" fontWeight={700}>
                 {(item.price * item.quantity).toLocaleString('ru-RU')} руб.
               </Typography>
 
-              <IconButton
+              <Button
+                size="small"
                 color="error"
-                aria-label="Удалить товар"
+                variant="text"
                 onClick={() => onRemoveItem(item.id)}
               >
-                <DeleteOutlineIcon />
-              </IconButton>
+                Удалить
+              </Button>
             </Paper>
           ))}
         </Stack>
