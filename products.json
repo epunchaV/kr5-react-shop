@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "title": "Кофемашина Barista Home",
+    "category": "kitchen",
+    "price": 19990,
+    "rating": 4.7,
+    "isAvailable": true,
+    "image": "https://placehold.co",
+    "description": "Автоматическая кофемашина для приготовления эспрессо и капучино дома."
+  },
+  {
+    "id": 2,
+    "title": "Электрический чайник SmartHeat",
+    "category": "kitchen",
+    "price": 4990,
+    "rating": 4.5,
+    "isAvailable": true,
+    "image": "https://placehold.co",
+    "description": "Чайник с регулировкой температуры нагрева и функцией поддержания тепла."
+  },
+  {
+    "id": 3,
+    "title": "Робот-пылесос CleanBot Pro",
+    "category": "home",
+    "price": 24990,
+    "rating": 4.8,
+    "isAvailable": false,
+    "image": "https://placehold.co",
+    "description": "Робот-пылесос с лидаром для сухой и влажной ежедневной уборки квартиры."
+  },
+  {
+    "id": 4,
+    "title": "Умная лампа LightSpace",
+    "category": "home",
+    "price": 2990,
+    "rating": 4.4,
+    "isAvailable": true,
+    "image": "https://placehold.co",
+    "description": "Настольная лампа с плавной регулировкой яркости и цветовой температуры."
+  },
+  {
+    "id": 5,
+    "title": "Наушники SoundPro ANC",
+    "category": "electronics",
+    "price": 7990,
+    "rating": 4.6,
+    "isAvailable": true,
+    "image": "https://placehold.co",
+    "description": "Беспроводные полноразмерные наушники с активным шумоподавлением."
+  },
+  {
+    "id": 6,
+    "title": "Портативная колонка BassBox",
+    "category": "electronics",
+    "price": 5990,
+    "rating": 4.3,
+    "isAvailable": true,
+    "image": "https://placehold.co",
+    "description": "Влагозащищённая колонка с глубоким басом для дома и поездок."
+  },
+  {
+    "id": 7,
+    "title": "Блендер PowerMix 1200",
+    "category": "kitchen",
+    "price": 6490,
+    "rating": 4.6,
+    "isAvailable": true,
+    "image": "https://placehold.co",
+    "description": "Стационарный блендер со стеклянной чашей для смузи и соусов."
+  },
+  {
+    "id": 8,
+    "title": "Увлажнитель воздуха AquaMist",
+    "category": "home",
+    "price": 5490,
+    "rating": 4.7,
+    "isAvailable": true,
+    "image": "https://placehold.co",
+    "description": "Ультразвуковой увлажнитель с гигростатом и тихим ночным режимом."
+  },
+  {
+    "id": 9,
+    "title": "Умные часы FitTrack S2",
+    "category": "electronics",
+    "price": 9990,
+    "rating": 4.5,
+    "isAvailable": true,
+    "image": "https://placehold.co",
+    "description": "Смарт-часы с AMOLED-экраном, мониторингом пульса и GPS."
+  },
+  {
+    "id": 10,
+    "title": "Тостер CrispMorning",
+    "category": "kitchen",
+    "price": 3490,
+    "rating": 4.2,
+    "isAvailable": false,
+    "image": "https://placehold.co",
+    "description": "Компактный тостер на два ломтика с 6 степенями обжаривания."
+  }
+]
