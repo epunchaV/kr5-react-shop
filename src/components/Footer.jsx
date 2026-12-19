@@ -49,13 +49,10 @@ function Footer() {
               Главная
             </MuiLink>
             <MuiLink component={Link} to="/catalog" underline="hover" color="#94a3b8">
-              Каталог товаров
+              Каталог
             </MuiLink>
-            <MuiLink component={Link} to="/order" underline="hover" color="#94a3b8">
-              Юридическая информация
-            </MuiLink>
-            <MuiLink component={Link} to="/cart" underline="hover" color="#94a3b8">
-              Корзина
+            <MuiLink component={Link} to="/about" underline="hover" color="#94a3b8">
+              О нас
             </MuiLink>
           </Stack>
 
@@ -65,16 +62,16 @@ function Footer() {
               Контакты
             </Typography>
             <Typography variant="body2" sx={{ color: '#94a3b8' }}>
-              г. Москва, ул. Профсоюзная, д. 56
+              📍г. Москва, ул. Профсоюзная, д. 56
             </Typography>
             <Typography variant="body2" sx={{ color: '#94a3b8' }}>
-              Ежедневно: 10:00 – 21:00
+              🕓Ежедневно: 10:00 – 21:00
             </Typography>
             <Typography variant="body2" sx={{ color: '#94a3b8' }}>
-              +7 (495) 123-45-67
+              📞+7 (495) 123-45-67
             </Typography>
             <Typography variant="body2" sx={{ color: '#94a3b8' }}>
-              info@domtech-shop.ru
+              ✉️info@domtech-shop.ru
             </Typography>
           </Stack>
         </Box>

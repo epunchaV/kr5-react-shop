@@ -1,20 +1,40 @@
 import { Box } from '@mui/material';
-import { useEffect, useState } from 'react';
+import CssBaseline from '@mui/material/CssBaseline';
+import { ThemeProvider } from '@mui/material/styles';
+import { useEffect, useMemo, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
 import Footer from './components/Footer';
 import Header from './components/Header';
+import AboutPage from './pages/AboutPage';
 import CartPage from './pages/CartPage';
 import CatalogPage from './pages/CatalogPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import OrderPage from './pages/OrderPage';
 import ProductPage from './pages/ProductPage';
+import { getMuiTheme } from './theme/muiTheme';
 
 const CART_STORAGE_KEY = 'kr5-react-shop-cart';
+const THEME_STORAGE_KEY = 'kr5-react-shop-theme';
 
 function App() {
   const location = useLocation();
+
+  const [themeMode, setThemeMode] = useState(() => {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    return savedTheme === 'dark' ? 'dark' : 'light';
+  });
+
+  useEffect(() => {
+    localStorage.setItem(THEME_STORAGE_KEY, themeMode);
+  }, [themeMode]);
+
+  const theme = useMemo(() => getMuiTheme(themeMode), [themeMode]);
+
+  function handleToggleTheme() {
+    setThemeMode((prevMode) => (prevMode === 'light' ? 'dark' : 'light'));
+  }
 
   const [cartItems, setCartItems] = useState(() => {
     const savedCart = localStorage.getItem(CART_STORAGE_KEY);
@@ -79,40 +99,48 @@ function App() {
   );
 
   return (
-    <div className="app">
-      <Header cartCount={totalCartCount} />
-      <Box
-        key={location.pathname}
-        className="page-transition"
-        sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}
-      >
-        <Routes>
-          <Route path="/" element={<HomePage onAddToCart={handleAddToCart} />} />
-          <Route
-            path="/catalog"
-            element={<CatalogPage onAddToCart={handleAddToCart} />}
-          />
-          <Route
-            path="/catalog/:productId"
-            element={<ProductPage onAddToCart={handleAddToCart} />}
-          />
-          <Route path="/order" element={<OrderPage />} />
-          <Route
-            path="/cart"
-            element={
-              <CartPage
-                cartItems={cartItems}
-                onUpdateQuantity={handleUpdateQuantity}
-                onRemoveItem={handleRemoveItem}
-                onClearCart={handleClearCart}
-              />
-            }
-          />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Box>
-      <Footer />
-    </div>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <div className="app">
+        <Header
+          cartCount={totalCartCount}
+          themeMode={themeMode}
+          onToggleTheme={handleToggleTheme}
+        />
+        <Box
+          key={location.pathname}
+          className="page-transition"
+          sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}
+        >
+          <Routes>
+            <Route path="/" element={<HomePage onAddToCart={handleAddToCart} />} />
+            <Route
+              path="/catalog"
+              element={<CatalogPage onAddToCart={handleAddToCart} />}
+            />
+            <Route
+              path="/catalog/:productId"
+              element={<ProductPage onAddToCart={handleAddToCart} />}
+            />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/order" element={<OrderPage />} />
+            <Route
+              path="/cart"
+              element={
+                <CartPage
+                  cartItems={cartItems}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onRemoveItem={handleRemoveItem}
+                  onClearCart={handleClearCart}
+                />
+              }
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Box>
+        <Footer />
+      </div>
+    </ThemeProvider>
   );
 }
 
