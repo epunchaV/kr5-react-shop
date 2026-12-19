@@ -3,7 +3,7 @@
 }
 
 .app-main {
-  width: min(100% - 32px, 1100px);
+  width: min(100% - 32px, 1140px);
   margin-inline: auto;
   padding-block: 32px;
 }

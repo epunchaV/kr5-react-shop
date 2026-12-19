@@ -75,6 +75,7 @@ function App() {
       <Header cartCount={totalCartCount} />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HomePage onAddToCart={handleAddToCart} />} />
         <Route
           path="/catalog"
           element={<CatalogPage onAddToCart={handleAddToCart} />}
