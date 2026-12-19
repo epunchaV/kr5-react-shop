@@ -74,7 +74,6 @@ function App() {
     <div className="app">
       <Header cartCount={totalCartCount} />
       <Routes>
-        <Route path="/" element={<HomePage />} />
         <Route path="/" element={<HomePage onAddToCart={handleAddToCart} />} />
         <Route
           path="/catalog"
@@ -97,7 +96,7 @@ function App() {
           }
         />
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+    </Routes>
     </div>
   );
 }
