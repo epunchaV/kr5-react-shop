@@ -166,9 +166,6 @@ function ProductPage({ onAddToCart }) {
               >
                 {product.isAvailable ? 'Добавить в корзину' : 'Нет в наличии'}
               </Button>
-              <Button component={Link} to="/order" variant="outlined">
-                Оставить заявку
-              </Button>
             </Stack>
           </CardContent>
         </Card>

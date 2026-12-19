@@ -112,18 +112,18 @@ function OrderPage() {
 
             <Box sx={{ display: 'grid', gap: 1 }}>
               <Typography variant="body2">
-                <strong>Адрес шоурума и пункта выдачи:</strong>
+                <strong>📍Адрес шоурума и пункта выдачи:</strong>
                 <br />
                 117393, г. Москва, ул. Профсоюзная, д. 56, БЦ «Черёмушки», 2 этаж
               </Typography>
               <Typography variant="body2">
-                <strong>Режим работы:</strong> Ежедневно с 10:00 до 21:00
+                <strong>🕓Режим работы:</strong> Ежедневно с 10:00 до 21:00
               </Typography>
               <Typography variant="body2">
-                <strong>Телефон:</strong> +7 (495) 123-45-67
+                <strong>📞Телефон:</strong> +7 (495) 123-45-67
               </Typography>
               <Typography variant="body2">
-                <strong>E-mail:</strong> info@domtech-shop.ru
+                <strong>✉️E-mail:</strong> info@domtech-shop.ru
               </Typography>
             </Box>
 
