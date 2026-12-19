@@ -109,7 +109,7 @@ function HomePage({ onAddToCart }) {
         >
           <Box sx={{ maxWidth: 640, display: 'grid', gap: 2.5 }}>
             <Chip
-              label="Скидка 10% по промокоду REACT10"
+              label="Скидка 10% по промокоду DOMTECH10"
               sx={{
                 width: 'fit-content',
                 bgcolor: 'rgba(255, 255, 255, 0.18)',

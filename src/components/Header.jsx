@@ -63,11 +63,11 @@ function Header({ cartCount = 0 }) {
               fontSize: 18
             }}
           >
-            R
+            Д
           </Box>
           <Box>
             <Typography variant="h6" component="h1" sx={{ lineHeight: 1.2 }}>
-              React Shop
+              ДомТех
             </Typography>
             <Typography variant="caption" sx={{ opacity: 0.8, display: 'block' }}>
               Техника для дома и жизни
@@ -94,7 +94,7 @@ function Header({ cartCount = 0 }) {
           to="/order"
           sx={getNavButtonSx(pathname === '/order')}
         >
-          Заявка
+          О нас
         </Button>
         <Button
           component={NavLink}
