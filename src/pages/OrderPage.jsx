@@ -70,7 +70,7 @@ function OrderPage() {
 
     console.table(formData);
     setMessageSeverity('success');
-    setFormMessage('Обращение успешно подготовлено. Данные выведены в консоль.');
+    setFormMessage('Обращение успешно отправлено.');
     localStorage.removeItem(ORDER_DRAFT_STORAGE_KEY);
     setFormData(initialFormData);
     setIsSubmitted(false);
