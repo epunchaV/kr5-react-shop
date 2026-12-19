@@ -31,12 +31,12 @@ function CartPage({
   function handleApplyPromo(event) {
     event.preventDefault();
     const normalized = promoInput.trim().toUpperCase();
-    if (normalized === 'REACT10') {
+    if (normalized === 'DOMTECH10') {
       setDiscountPercent(10);
-      setPromoMessage('Промокод REACT10 применён: скидка 10%.');
+      setPromoMessage('Промокод DOMTECH10 применён: скидка 10%.');
     } else {
       setDiscountPercent(0);
-      setPromoMessage('Неверный промокод. Попробуйте REACT10.');
+      setPromoMessage('Неверный промокод.');
     }
   }
 
@@ -158,7 +158,7 @@ function CartPage({
             sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}
           >
             <TextField
-              label="Промокод (например, REACT10)"
+              label="Промокод"
               size="small"
               value={promoInput}
               onChange={(e) => setPromoInput(e.target.value)}
