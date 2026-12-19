@@ -11,6 +11,7 @@ import { getProducts } from '../api/productsApi';
 import CatalogControls from '../components/CatalogControls';
 import ProductList from '../components/ProductList';
 import { getPreparedProducts } from '../utils/productUtils';
+import { useSearchParams } from 'react-router-dom';
 
 function CatalogPage({ onAddToCart }) {
   const [products, setProducts] = useState([]);
@@ -19,7 +20,9 @@ function CatalogPage({ onAddToCart }) {
   const [reloadKey, setReloadKey] = useState(0);
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchParams] = useSearchParams();
+  const initialCategory = searchParams.get('category') || 'all';
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [sortType, setSortType] = useState('default');
   const [addedNotification, setAddedNotification] = useState('');
 
