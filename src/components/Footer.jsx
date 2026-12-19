@@ -31,20 +31,6 @@ function Footer() {
           {/* Колонка 1: Бренд */}
           <Box sx={{ display: 'grid', gap: 1, alignContent: 'start' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <Box
-                sx={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: 2,
-                  background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  fontWeight: 800,
-                  color: '#ffffff'
-                }}
-              >
-                T
-              </Box>
               <Typography variant="h6" component="span" sx={{ color: '#ffffff' }}>
                 ДомТех
               </Typography>
@@ -106,9 +92,6 @@ function Footer() {
         >
           <Typography variant="caption" sx={{ color: '#64748b' }}>
             © 2026 ДомТех — ООО «ДомТех Ритейл» (ИНН 7728491035, ОГРН 1217700482910). Все права защищены.
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#64748b' }}>
-            React + Vite + Material UI
           </Typography>
         </Box>
       </Box>

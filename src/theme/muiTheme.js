@@ -60,7 +60,11 @@ export const muiTheme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 10,
-          paddingInline: 18
+          paddingInline: 18,
+          transition: 'transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease',
+          '&:active': {
+            transform: 'scale(0.97)'
+          }
         }
       }
     },
@@ -69,10 +73,11 @@ export const muiTheme = createTheme({
         root: {
           border: '1px solid #e2e8f0',
           boxShadow: '0 4px 20px rgba(15, 23, 42, 0.05)',
-          transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+          animation: 'cardAppear 0.4s cubic-bezier(0.22, 1, 0.36, 1) both',
+          transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease',
           '&:hover': {
-            transform: 'translateY(-4px)',
-            boxShadow: '0 12px 28px rgba(15, 23, 42, 0.12)'
+            transform: 'translateY(-5px)',
+            boxShadow: '0 14px 30px rgba(15, 23, 42, 0.12)'
           }
         }
       }
@@ -80,7 +85,15 @@ export const muiTheme = createTheme({
     MuiPaper: {
       styleOverrides: {
         root: {
-          border: '1px solid #e2e8f0'
+          border: '1px solid #e2e8f0',
+          transition: 'box-shadow 0.25s ease, transform 0.25s ease'
+        }
+      }
+    },
+    MuiBadge: {
+      styleOverrides: {
+        badge: {
+          transition: 'transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)'
         }
       }
     }

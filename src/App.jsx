@@ -1,6 +1,8 @@
+import { Box } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
+import Footer from './components/Footer';
 import Header from './components/Header';
 import CartPage from './pages/CartPage';
 import CatalogPage from './pages/CatalogPage';
@@ -12,6 +14,8 @@ import ProductPage from './pages/ProductPage';
 const CART_STORAGE_KEY = 'kr5-react-shop-cart';
 
 function App() {
+  const location = useLocation();
+
   const [cartItems, setCartItems] = useState(() => {
     const savedCart = localStorage.getItem(CART_STORAGE_KEY);
     if (!savedCart) {
@@ -28,6 +32,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
   }, [cartItems]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname]);
 
   function handleAddToCart(product) {
     setCartItems((prevItems) => {
@@ -73,30 +81,37 @@ function App() {
   return (
     <div className="app">
       <Header cartCount={totalCartCount} />
-      <Routes>
-        <Route path="/" element={<HomePage onAddToCart={handleAddToCart} />} />
-        <Route
-          path="/catalog"
-          element={<CatalogPage onAddToCart={handleAddToCart} />}
-        />
-        <Route
-          path="/catalog/:productId"
-          element={<ProductPage onAddToCart={handleAddToCart} />}
-        />
-        <Route path="/order" element={<OrderPage />} />
-        <Route
-          path="/cart"
-          element={
-            <CartPage
-              cartItems={cartItems}
-              onUpdateQuantity={handleUpdateQuantity}
-              onRemoveItem={handleRemoveItem}
-              onClearCart={handleClearCart}
-            />
-          }
-        />
-        <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+      <Box
+        key={location.pathname}
+        className="page-transition"
+        sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}
+      >
+        <Routes>
+          <Route path="/" element={<HomePage onAddToCart={handleAddToCart} />} />
+          <Route
+            path="/catalog"
+            element={<CatalogPage onAddToCart={handleAddToCart} />}
+          />
+          <Route
+            path="/catalog/:productId"
+            element={<ProductPage onAddToCart={handleAddToCart} />}
+          />
+          <Route path="/order" element={<OrderPage />} />
+          <Route
+            path="/cart"
+            element={
+              <CartPage
+                cartItems={cartItems}
+                onUpdateQuantity={handleUpdateQuantity}
+                onRemoveItem={handleRemoveItem}
+                onClearCart={handleClearCart}
+              />
+            }
+          />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Box>
+      <Footer />
     </div>
   );
 }

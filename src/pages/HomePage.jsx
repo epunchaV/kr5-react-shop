@@ -7,7 +7,10 @@ import {
   Paper,
   Snackbar,
   Stack,
-  Typography
+  Typography,
+  Accordion,
+  AccordionDetails,
+  AccordionSummary
 } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -56,6 +59,29 @@ const FEATURES = [
   }
 ];
 
+const FAQ_ITEMS = [
+  {
+    question: 'Как оформить заказ и применить промокод на скидку?',
+    answer:
+      'Добавьте нужные товары в корзину из каталога или с главной страницы, перейдите в раздел «Корзина» и введите промокод DOMTECH10 в поле расчёта — скидка 10% применится автоматически.'
+  },
+  {
+    question: 'Сколько времени занимает доставка и есть ли самовывоз?',
+    answer:
+      'Курьерская доставка по Москве занимает 1–2 рабочих дня. Также вы можете бесплатно забрать заказ в день оформления из нашего шоурума «ДомТех» по адресу: г. Москва, ул. Профсоюзная, д. 56.'
+  },
+  {
+    question: 'Какая гарантия предоставляется на технику?',
+    answer:
+      'На всю бытовую технику и электронику в магазине «ДомТех» действует официальная гарантия производителя сроком 24 месяца, а также право на возврат или обмен в течение 14 дней.'
+  },
+  {
+    question: 'Как получить консультацию по выбору устройства?',
+    answer:
+      'Перейдите в раздел «О нас» в верхнем меню, заполните форму обратной связи и укажите интересующую категорию техники — специалист «ДомТех» свяжется с вами в рабочее время с 10:00 до 21:00.'
+  }
+];
+
 function HomePage({ onAddToCart }) {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -90,6 +116,12 @@ function HomePage({ onAddToCart }) {
       onAddToCart(product);
       setNotification(`Товар «${product.title}» добавлен в корзину`);
     }
+  }
+
+  const [expandedFaq, setExpandedFaq] = useState(0);
+
+  function handleFaqChange(panelIndex) {
+    setExpandedFaq((prev) => (prev === panelIndex ? false : panelIndex));
   }
 
   return (
@@ -260,7 +292,7 @@ function HomePage({ onAddToCart }) {
         {/* 4. Преимущества магазина */}
         <Box component="section">
           <Typography variant="h5" component="h2" gutterBottom>
-            Почему выбирают React Shop
+            Почему выбирают ДомТех
           </Typography>
           <Box
             sx={{
@@ -284,9 +316,60 @@ function HomePage({ onAddToCart }) {
                 </Typography>
               </Paper>
             ))}
+            </Box>
           </Box>
-        </Box>
-      </Stack>
+        </Stack>
+
+      <Box component="section" aria-labelledby="faq-title">
+        <Typography id="faq-title" variant="h5" component="h2" gutterBottom>
+          Часто задаваемые вопросы
+        </Typography>
+        <Typography color="text.secondary" sx={{ mb: 2.5 }}>
+          Собрали ответы на популярные вопросы о доставке, оплате, гарантии и работе магазина «ДомТех».
+        </Typography>
+
+        <Stack spacing={1.5}>
+          {FAQ_ITEMS.map((item, index) => {
+            const isOpen = expandedFaq === index;
+            return (
+              <Accordion
+                key={item.question}
+                expanded={isOpen}
+                onChange={() => handleFaqChange(index)}
+                elevation={0}
+                disableGutters
+                sx={{
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '14px !important',
+                  overflow: 'hidden',
+                  '&::before': { display: 'none' }
+                }}
+              >
+                <AccordionSummary
+                  expandIcon={
+                    <Typography
+                      component="span"
+                      sx={{ fontSize: 22, fontWeight: 600, color: 'primary.main', lineHeight: 1 }}
+                    >
+                      {isOpen ? '−' : '+'}
+                    </Typography>
+                  }
+                  sx={{ px: 3, py: 0.75 }}
+                >
+                  <Typography variant="subtitle1" fontWeight={600}>
+                    {item.question}
+                  </Typography>
+                </AccordionSummary>
+                <AccordionDetails sx={{ px: 3, pb: 2.5, pt: 0 }}>
+                  <Typography variant="body2" color="text.secondary">
+                    {item.answer}
+                  </Typography>
+                </AccordionDetails>
+              </Accordion>
+            );
+          })}
+        </Stack>
+      </Box>
 
       <Snackbar
         open={Boolean(notification)}

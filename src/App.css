@@ -1,9 +1,12 @@
 .app {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .app-main {
   width: min(100% - 32px, 1140px);
   margin-inline: auto;
   padding-block: 32px;
+  flex-grow: 1;
 }
